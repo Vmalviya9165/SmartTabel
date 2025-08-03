@@ -1,0 +1,47 @@
+<mvc:View
+    xmlns:smarttable="sap.ui.comp.smarttable"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+    controllerName="project1.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="pagee"
+        title="{i18n>title}"
+    >
+        <content>
+            <Button
+                id="bb"
+                text="{i18n>nextpage}"
+                press="onPreviousPge"
+                icon="sap-icon://arrow-left"
+            />
+            <smartfilterbar:SmartFilterBar
+                id="smt"
+                entitySet="Products"
+                search=""
+                enableBasicSearch="true"
+                basicSearchFieldName="ProductName"
+            />
+            <smarttable:SmartTable
+                id="stable"
+                entitySet="Products"
+                smartFilterId="smt"
+                tableType="ResponsiveTable"
+                enableExport="true"
+                showRowCount="true"
+                enableAutoBinding="true"
+                header="Line Table" class="sapUiResponsiveContentPadding">
+                <!-- Now you can add things like headerToolbar here later if needed -->
+                <Table id="_IDGenTable"  mode="MultiSelect">
+                  <headerToolbar>
+                  <OverflowToolbar id="overFlowToolbar">
+                  <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                  <Button id="deleteButton" type="Reject" icon="sap-icon://delete" text="Delete" press="onDelete" ></Button>
+                  </OverflowToolbar>
+                 </headerToolbar>
+                </Table>
+            </smarttable:SmartTable>
+        </content>
+    </Page>
+</mvc:View>

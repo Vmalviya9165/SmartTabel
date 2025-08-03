@@ -1,0 +1,49 @@
+<mvc:View
+    xmlns:smartchart="sap.ui.comp.smartchart"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%"
+>
+    <Page id="p" title="{i18n>title}">
+       <content>
+        <Button
+            id="b"
+            text="{i18n>nextpage}"
+            press="onNext"
+            icon="sap-icon://arrow-right"
+        />
+        <smartfilterbar:SmartFilterBar
+            id="smartFilter"
+            entitySet="Products"
+            search="cmd:Enter"
+            enableBasicSearch="true"
+            basicSearchFieldName="ProductName"
+    
+        />
+        <smartchart:SmartChart
+            id="smartchart"
+            smartFilterId="smartFilter"
+            entitySet="Products"
+            enableAutoBinding="true"
+            useVariantManagement="true"
+            showFullScreenButton="true"
+            header="Product chart"
+        >
+            <smartchart:toolbar>
+                <OverflowToolbar id="overflow">
+                    <ToolbarSpacer id="tbs" />
+                    <OverflowToolbarButton
+                        id="oftb"
+                        text="{i18n>str}"
+                        icon="sap-icon://activate"
+                        press="ApplyUi"
+                        type="Transparent"
+                    />
+                </OverflowToolbar>
+            </smartchart:toolbar>
+        </smartchart:SmartChart>
+       </content>
+    </Page>
+</mvc:View>
